@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="images/paw logo.png" type="image/png">
+    <title>Browse Pets - PetConnect</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="browse.css">
+</head>
+<body>
+    <!-- Header -->
+    <petconnect-header></petconnect-header>
+
+    <!-- Browse Section -->
+    <section class="browse-section">
+        <div class="container">
+            <div class="browse-header">
+                <h1>Browse All Pets</h1>
+                <p>Find your perfect companion from our extensive collection</p>
+            </div>
+
+            <!-- Search and Filter Bar -->
+            <div class="search-filter-bar">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchInput" placeholder="Search by name, breed, or type...">
+                </div>
+                
+                <!-- Added quick filter buttons for pet types -->
+                <div class="quick-filters">
+                    <button class="quick-filter-btn active" data-type="">All Pets</button>
+                    <button class="quick-filter-btn" data-type="Dog">Dogs</button>
+                    <button class="quick-filter-btn" data-type="Cat">Cats</button>
+                    <button class="quick-filter-btn" data-type="Bird">Birds</button>
+                    <button class="quick-filter-btn" data-type="Small Animal">Small Animals</button>
+                </div>
+                
+                <div class="filter-controls">
+                    <select id="typeFilter">
+                        <option value="">All Types</option>
+                        <option value="Dog">Dogs</option>
+                        <option value="Cat">Cats</option>
+                        <option value="Bird">Birds</option>
+                        <option value="Small Animal">Small Animals</option>
+                    </select>
+                    
+                    <select id="statusFilter">
+                        <option value="">All Status</option>
+                        <option value="adoption">For Adoption</option>
+                        <option value="sale">For Sale</option>
+                    </select>
+                    
+                    <select id="sortFilter">
+                        <option value="newest">Newest First</option>
+                        <option value="oldest">Oldest First</option>
+                        <option value="name">Name A-Z</option>
+                        <option value="price-low">Price Low to High</option>
+                        <option value="price-high">Price High to Low</option>
+                        <option value="likes">Most Liked</option>
+                    </select>
+                    
+                    <button id="clearFilters" class="btn-secondary">Clear Filters</button>
+                </div>
+            </div>
+
+            <!-- Results Info -->
+            <div class="results-info">
+                <span id="resultsCount">Loading pets...</span>
+                <div class="view-toggle">
+                    <button id="gridView" class="view-btn active">
+                        <i class="fas fa-th"></i>
+                    </button>
+                    <button id="listView" class="view-btn">
+                        <i class="fas fa-list"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Pets Grid -->
+            <div id="petsContainer" class="pets-browse-grid">
+                <!-- Pets will be loaded here -->
+            </div>
+
+            <!-- Load More Button -->
+            <div class="load-more-container">
+                <button id="loadMoreBtn" class="btn-primary" style="display: none;">Load More Pets</button>
+            </div>
+
+            <!-- No Results Message -->
+            <div id="noResults" class="no-results" style="display: none;">
+                <i class="fas fa-search"></i>
+                <h3>No pets found</h3>
+                <p>Try adjusting your search criteria or filters</p>
+            </div>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+    <script src="browse.js"></script>
+</body>
+</html>

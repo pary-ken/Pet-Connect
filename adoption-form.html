@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pet Adoption Application - PetConnect</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="adoption-form.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+   <petconnect-header></petconnect-header>
+
+    <main class="adoption-form-main">
+        <div class="container">
+            <div class="adoption-header">
+                <h1>Pet Adoption Application</h1>
+                <p>Thank you for your interest in adopting a pet! Please fill out this form completely.</p>
+            </div>
+
+            <div class="adoption-content">
+                <div class="pet-info-card" id="petInfoCard">
+                    <!-- Pet information will be loaded here -->
+                </div>
+
+                <form class="adoption-form" id="adoptionForm">
+                    <div class="form-section">
+                        <h2><i class="fas fa-user"></i> Personal Information</h2>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="firstName">First Name *</label>
+                                <input type="text" id="firstName" name="firstName" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="lastName">Last Name *</label>
+                                <input type="text" id="lastName" name="lastName" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="email">Email Address *</label>
+                                <input type="email" id="email" name="email" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">Phone Number *</label>
+                                <input type="tel" id="phone" name="phone" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="address">Full Address *</label>
+                            <textarea id="address" name="address" rows="3" required></textarea>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h2><i class="fas fa-home"></i> Living Situation</h2>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="homeType">Type of Home *</label>
+                                <select id="homeType" name="homeType" required>
+                                    <option value="">Select...</option>
+                                    <option value="house">House</option>
+                                    <option value="apartment">Apartment</option>
+                                    <option value="condo">Condo</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="ownRent">Do you own or rent? *</label>
+                                <select id="ownRent" name="ownRent" required>
+                                    <option value="">Select...</option>
+                                    <option value="own">Own</option>
+                                    <option value="rent">Rent</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="yardInfo">Do you have a yard? If yes, is it fenced?</label>
+                            <textarea id="yardInfo" name="yardInfo" rows="2"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="householdMembers">How many people live in your household? *</label>
+                            <input type="number" id="householdMembers" name="householdMembers" min="1" required>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h2><i class="fas fa-paw"></i> Pet Experience</h2>
+                        <div class="form-group">
+                            <label for="petExperience">Do you currently have pets? *</label>
+                            <select id="petExperience" name="petExperience" required>
+                                <option value="">Select...</option>
+                                <option value="yes">Yes</option>
+                                <option value="no">No</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="previousPets">Tell us about your previous pet experience</label>
+                            <textarea id="previousPets" name="previousPets" rows="3"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="vetInfo">Do you have a veterinarian? If yes, please provide their name and contact</label>
+                            <textarea id="vetInfo" name="vetInfo" rows="2"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h2><i class="fas fa-heart"></i> Pet Care Commitment</h2>
+                        <div class="form-group">
+                            <label for="dailyCare">How many hours per day can you dedicate to pet care? *</label>
+                            <select id="dailyCare" name="dailyCare" required>
+                                <option value="">Select...</option>
+                                <option value="1-2">1-2 hours</option>
+                                <option value="3-4">3-4 hours</option>
+                                <option value="5-6">5-6 hours</option>
+                                <option value="7+">7+ hours</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="exercisePlan">How do you plan to exercise this pet?</label>
+                            <textarea id="exercisePlan" name="exercisePlan" rows="3"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="vacationCare">What arrangements will you make for pet care during vacations?</label>
+                            <textarea id="vacationCare" name="vacationCare" rows="2"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h2><i class="fas fa-comments"></i> Additional Information</h2>
+                        <div class="form-group">
+                            <label for="whyAdopt">Why do you want to adopt this pet?</label>
+                            <textarea id="whyAdopt" name="whyAdopt" rows="4"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="additionalInfo">Is there anything else you'd like us to know?</label>
+                            <textarea id="additionalInfo" name="additionalInfo" rows="3"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn-secondary" onclick="history.back()">Back</button>
+                        <button type="submit" class="btn-primary">Submit Application</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <script src="auth.js"></script>
+    <script src="adoption-form.js"></script>
+</body>
+</html>

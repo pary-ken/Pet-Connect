@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - PetConnect</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="checkout.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-paw"></i>
+                    <h1>Pet<span>Connect</span></h1>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="browse.html">Browse Pets</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </nav>
+                <div class="nav-icons">
+                    <div class="user-menu">
+                        <i class="fas fa-user" id="userIcon"></i>
+                        <div class="user-dropdown" id="userDropdown">
+                            <div id="userInfo" style="display: none;">
+                                <p id="userName">Welcome!</p>
+                                <a href="owner-dashboard.html" id="ownerDashboardLink">Owner Dashboard</a>
+                                <a href="#" id="logoutLink">Logout</a>
+                            </div>
+                            <div id="authLinks">
+                                <a href="login.html">Login</a>
+                                <a href="register.html">Register</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="checkout-main">
+        <div class="container">
+            <div class="checkout-header">
+                <h1>Checkout</h1>
+                <div class="checkout-steps">
+                    <div class="step active">
+                        <span class="step-number">1</span>
+                        <span class="step-text">Review Order</span>
+                    </div>
+                    <div class="step" id="paymentStep">
+                        <span class="step-number">2</span>
+                        <span class="step-text">Payment</span>
+                    </div>
+                    <div class="step" id="confirmationStep">
+                        <span class="step-number">3</span>
+                        <span class="step-text">Confirmation</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="checkout-content">
+                <!-- Order Review Section -->
+                <div class="checkout-section" id="orderReview">
+                    <div class="section-left">
+                        <h2>Order Summary</h2>
+                        <div class="order-items" id="orderItems">
+                            <!-- Order items will be populated here -->
+                        </div>
+                        
+                        <div class="order-total">
+                            <div class="total-row">
+                                <span>Subtotal:</span>
+                                <span id="subtotal">$0</span>
+                            </div>
+                            <div class="total-row">
+                                <span>Processing Fee:</span>
+                                <span id="processingFee">$5</span>
+                            </div>
+                            <div class="total-row total-final">
+                                <span>Total:</span>
+                                <span id="totalAmount">$0</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="section-right">
+                        <h2>Contact Information</h2>
+                        <form id="contactForm" class="contact-form">
+                            <div class="form-group">
+                                <label for="fullName">Full Name *</label>
+                                <input type="text" id="fullName" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email *</label>
+                                <input type="email" id="email" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">Phone Number *</label>
+                                <input type="tel" id="phone" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="address">Address *</label>
+                                <textarea id="address" rows="3" required></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="notes">Special Notes (Optional)</label>
+                                <textarea id="notes" rows="2" placeholder="Any special instructions or requests..."></textarea>
+                            </div>
+                        </form>
+                        
+                        <button class="btn-primary checkout-btn" id="proceedToPayment">
+                            Proceed to Payment
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Payment Section -->
+                <div class="checkout-section hidden" id="paymentSection">
+                    <div class="payment-container">
+                        <h2>Payment Method</h2>
+                        <div class="payment-methods">
+                            <div class="payment-method active" data-method="mpesa">
+                                <div class="method-header">
+                                    <i class="fas fa-mobile-alt"></i>
+                                    <span>M-Pesa</span>
+                                    <i class="fas fa-check method-check"></i>
+                                </div>
+                                <p>Pay securely with M-Pesa mobile money</p>
+                            </div>
+                        </div>
+
+                        <div class="payment-form" id="mpesaForm">
+                            <h3>M-Pesa Payment Details</h3>
+                            <div class="form-group">
+                                <label for="mpesaPhone">M-Pesa Phone Number *</label>
+                                <input type="tel" id="mpesaPhone" placeholder="254XXXXXXXXX" required>
+                                <small>Enter your M-Pesa registered phone number</small>
+                            </div>
+                            
+                            <div class="payment-summary">
+                                <h4>Payment Summary</h4>
+                                <div class="summary-row">
+                                    <span>Amount to Pay:</span>
+                                    <span id="paymentTotal">$0</span>
+                                </div>
+                                <div class="summary-row">
+                                    <span>Payment Method:</span>
+                                    <span>M-Pesa</span>
+                                </div>
+                            </div>
+
+                            <button class="btn-primary payment-btn" id="initiatePayment">
+                                <i class="fas fa-lock"></i>
+                                Pay with M-Pesa
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Confirmation Section -->
+                <div class="checkout-section hidden" id="confirmationSection">
+                    <div class="confirmation-container">
+                        <div class="success-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <h2>Payment Successful!</h2>
+                        <p>Your order has been confirmed and payment processed successfully.</p>
+                        
+                        <div class="order-details">
+                            <h3>Order Details</h3>
+                            <div class="detail-row">
+                                <span>Order ID:</span>
+                                <span id="orderId"></span>
+                            </div>
+                            <div class="detail-row">
+                                <span>Transaction ID:</span>
+                                <span id="transactionId"></span>
+                            </div>
+                            <div class="detail-row">
+                                <span>Amount Paid:</span>
+                                <span id="amountPaid"></span>
+                            </div>
+                            <div class="detail-row">
+                                <span>Payment Method:</span>
+                                <span>M-Pesa</span>
+                            </div>
+                        </div>
+
+                        <div class="next-steps">
+                            <h3>What's Next?</h3>
+                            <ul>
+                                <li><i class="fas fa-envelope"></i> You'll receive a confirmation email shortly</li>
+                                <li><i class="fas fa-phone"></i> The pet owner will contact you within 24 hours</li>
+                                <li><i class="fas fa-calendar"></i> Arrange a meeting to complete the adoption/purchase</li>
+                            </ul>
+                        </div>
+
+                        <div class="confirmation-actions">
+                            <button class="btn-primary" onclick="window.location.href='index.html'">
+                                Continue Shopping
+                            </button>
+                            <button class="btn-secondary" id="downloadReceipt">
+                                Download Receipt
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+    <script src="checkout.js"></script>
+</body>
+</html>

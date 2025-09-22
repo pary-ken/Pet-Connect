@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="images/paw logo.png" type="image/png">
+    <title>PetConnect - Animal Marketplace & Adoption</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header -->
+    <petconnect-header></petconnect-header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h2>Find Your Perfect Pet Companion</h2>
+            <p>Browse hundreds of pets available for adoption or sale from trusted breeders and shelters nationwide.</p>
+            <div class="hero-buttons">
+                <button class="btn-primary">Adopt a Pet</button>
+                <button class="btn-secondary">Sell or Rehome</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="container">
+        <h2 class="section-title">Browse by Category</h2>
+        <div class="categories">
+            <div class="category-card">
+                <div class="category-img" style="background-image: url('https://images.unsplash.com/photo-1543466835-00a7907e9de1?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');"></div>
+                <div class="category-content">
+                    <h3>Dogs</h3>
+                    <!-- Added ID for dynamic pet count updates -->
+                    <p id="dogs-count">Loading...</p>
+                </div>
+            </div>
+            
+            <div class="category-card">
+                <div class="category-img" style="background-image: url('https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');"></div>
+                <div class="category-content">
+                    <h3>Cats</h3>
+                    <!-- Added ID for dynamic pet count updates -->
+                    <p id="cats-count">Loading...</p>
+                </div>
+            </div>
+            
+            <div class="category-card">
+                <div class="category-img" style="background-image: url('https://images.unsplash.com/photo-1452570053594-1b985d6ea890?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');"></div>
+                <div class="category-content">
+                    <h3>Birds</h3>
+                    <!-- Added ID for dynamic pet count updates -->
+                    <p id="birds-count">Loading...</p>
+                </div>
+            </div>
+            
+            <div class="category-card">
+                <div class="category-img" style="background-image: url('https://images.unsplash.com/photo-1585110396000-c9ffd4e4b308?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');"></div>
+                <div class="category-content">
+                    <h3>Small Animals</h3>
+                    <!-- Added ID for dynamic pet count updates -->
+                    <p id="small-animals-count">Loading...</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Pets Section -->
+    <section class="container">
+        <h2 class="section-title">Featured Pets</h2>
+        <div class="pets-grid">
+            <div class="pet-card">
+                <div class="pet-img" style="background-image: url('https://images.unsplash.com/photo-1554692918-08fa0fdc9db3?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');"></div>
+                <div class="pet-content">
+                    <span class="adopt-badge">For Adoption</span>
+                    <h3>Buddy</h3>
+                    <div class="pet-details">
+                        <span>Golden Retriever</span>
+                        <span>2 years old</span>
+                    </div>
+                    <p>Friendly and playful golden retriever looking for a forever home.</p>
+                    <div class="pet-actions">
+                        <button class="btn-primary">Learn More</button>
+                        <i class="fas fa-heart" style="color: #ccc; font-size: 24px;"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="pet-card">
+                <div class="pet-img" style="background-image: url('https://images.unsplash.com/photo-1533738363-b7f9aef128ce?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');"></div>
+                <div class="pet-content">
+                    <span class="adopt-badge">For Adoption</span>
+                    <h3>Whiskers</h3>
+                    <div class="pet-details">
+                        <span>Siamese Cat</span>
+                        <span>1 year old</span>
+                    </div>
+                    <p>Curious and affectionate siamese cat. Loves cuddles and playtime.</p>
+                    <div class="pet-actions">
+                        <button class="btn-primary">Learn More</button>
+                        <i class="fas fa-heart" style="color: #ccc; font-size: 24px;"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="pet-card">
+                <div class="pet-img" style="background-image: url('https://images.unsplash.com/photo-1593134257782-e89567b7718a?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');"></div>
+                <div class="pet-content">
+                    <div class="pet-price">$250</div>
+                    <h3>Coco</h3>
+                    <div class="pet-details">
+                        <span>Parrot</span>
+                        <span>6 months old</span>
+                    </div>
+                    <p>Beautiful African Grey parrot. Can mimic words and very intelligent.</p>
+                    <div class="pet-actions">
+                        <button class="btn-primary">Add to Cart</button>
+                        <i class="fas fa-heart" style="color: #ccc; font-size: 24px;"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Adoption Process -->
+    <section class="process">
+        <div class="container">
+            <h2 class="section-title">How Adoption Works</h2>
+            <div class="process-steps">
+                <div class="step">
+                    <i class="fas fa-search"></i>
+                    <h3>1. Browse Pets</h3>
+                    <p>Search through our database of pets available for adoption.</p>
+                </div>
+                
+                <div class="step">
+                    <i class="fas fa-file-alt"></i>
+                    <h3>2. Submit Application</h3>
+                    <p>Fill out our adoption application form.</p>
+                </div>
+                
+                <div class="step">
+                    <i class="fas fa-handshake"></i>
+                    <h3>3. Meet the Pet</h3>
+                    <p>Arrange a meeting with the pet and current owner.</p>
+                </div>
+                
+                <div class="step">
+                    <i class="fas fa-home"></i>
+                    <h3>4. Finalize Adoption</h3>
+                    <p>Complete paperwork and bring your new friend home!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials">
+        <div class="container">
+            <h2 class="section-title" style="color: white;">Happy Stories</h2>
+            <div class="testimonials-grid">
+                <div class="testimonial">
+                    <p>"We adopted Max from PetConnect last month and it was the best decision we ever made. The process was smooth and the support team was amazing!"</p>
+                    <div class="testimonial-author">
+                        <div class="author-img" style="background-image: url('https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');"></div>
+                        <div>
+                            <h4>John Doe</h4>
+                            <p>Adopted: Golden Retriever</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial">
+                    <p>"As a first-time pet owner, I was nervous about the process. PetConnect guided me every step of the way and helped me find the perfect match!"</p>
+                    <div class="testimonial-author">
+                        <div class="author-img" style="background-image: url('https://images.unsplash.com/photo-1544005313-94ddf0286df2?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');"></div>
+                        <div>
+                            <h4>Jane Smith</h4>
+                            <p>Adopted: Siamese Cat</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <petconnect-footer></petconnect-footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

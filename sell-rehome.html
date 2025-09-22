@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="images/paw logo.png" type="image/png">
+    <title>Sell or Rehome Your Pet - PetConnect</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="sell-rehome.css">
+</head>
+<body>
+    <!-- Header -->
+    <petconnect-header></petconnect-header>
+
+    <!-- Main Content -->
+    <main class="sell-rehome-main">
+        <div class="container">
+            <!-- Page Header -->
+            <div class="page-header">
+                <h1>List Your Pet</h1>
+                <p>Help your pet find a loving new home through our trusted platform</p>
+            </div>
+
+            <!-- Listing Type Selection -->
+            <div class="listing-type-section">
+                <h2>What would you like to do?</h2>
+                <div class="listing-type-cards">
+                    <div class="type-card" data-type="rehome">
+                        <div class="type-icon">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <h3>Rehome for Free</h3>
+                        <p>Find a loving new home for your pet at no cost. Perfect for pets that need to be rehomed due to circumstances.</p>
+                        <div class="type-features">
+                            <span><i class="fas fa-check"></i> Free listing</span>
+                            <span><i class="fas fa-check"></i> Adoption process</span>
+                            <span><i class="fas fa-check"></i> Background checks</span>
+                        </div>
+                    </div>
+                    
+                    <div class="type-card" data-type="sell">
+                        <div class="type-icon">
+                            <i class="fas fa-dollar-sign"></i>
+                        </div>
+                        <h3>Sell Your Pet</h3>
+                        <p>List your pet for sale with a set price. Ideal for breeders or when you need to recover costs.</p>
+                        <div class="type-features">
+                            <span><i class="fas fa-check"></i> Set your price</span>
+                            <span><i class="fas fa-check"></i> Secure transactions</span>
+                            <span><i class="fas fa-check"></i> Buyer verification</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pet Listing Form -->
+            <form id="petListingForm" class="pet-listing-form" style="display: none;">
+                <div class="form-sections">
+                    <!-- Pet Information Section -->
+                    <div class="form-section">
+                        <h3><i class="fas fa-paw"></i> Pet Information</h3>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="petName">Pet Name *</label>
+                                <input type="text" id="petName" name="petName" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="petType">Pet Type *</label>
+                                <select id="petType" name="petType" required>
+                                    <option value="">Select pet type</option>
+                                    <option value="Dog">Dog</option>
+                                    <option value="Cat">Cat</option>
+                                    <option value="Bird">Bird</option>
+                                    <option value="Rabbit">Rabbit</option>
+                                    <option value="Hamster">Hamster</option>
+                                    <option value="Guinea Pig">Guinea Pig</option>
+                                    <option value="Ferret">Ferret</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="petBreed">Breed *</label>
+                                <input type="text" id="petBreed" name="petBreed" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="petAge">Age *</label>
+                                <input type="text" id="petAge" name="petAge" placeholder="e.g., 2 years, 6 months" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="petGender">Gender *</label>
+                                <select id="petGender" name="petGender" required>
+                                    <option value="">Select gender</option>
+                                    <option value="Male">Male</option>
+                                    <option value="Female">Female</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="petSize">Size *</label>
+                                <select id="petSize" name="petSize" required>
+                                    <option value="">Select size</option>
+                                    <option value="Small">Small (under 25 lbs)</option>
+                                    <option value="Medium">Medium (25-60 lbs)</option>
+                                    <option value="Large">Large (60-100 lbs)</option>
+                                    <option value="Extra Large">Extra Large (over 100 lbs)</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group full-width">
+                            <label for="petDescription">Description *</label>
+                            <textarea id="petDescription" name="petDescription" rows="4" 
+                                placeholder="Tell us about your pet's personality, habits, and what makes them special..." required></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Health & Care Section -->
+                    <div class="form-section">
+                        <h3><i class="fas fa-heartbeat"></i> Health & Care</h3>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="vaccinated">Vaccination Status *</label>
+                                <select id="vaccinated" name="vaccinated" required>
+                                    <option value="">Select status</option>
+                                    <option value="Up to date">Up to date</option>
+                                    <option value="Partially vaccinated">Partially vaccinated</option>
+                                    <option value="Not vaccinated">Not vaccinated</option>
+                                    <option value="Unknown">Unknown</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="spayedNeutered">Spayed/Neutered *</label>
+                                <select id="spayedNeutered" name="spayedNeutered" required>
+                                    <option value="">Select status</option>
+                                    <option value="Yes">Yes</option>
+                                    <option value="No">No</option>
+                                    <option value="Unknown">Unknown</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group full-width">
+                            <label for="healthNotes">Health Notes</label>
+                            <textarea id="healthNotes" name="healthNotes" rows="3" 
+                                placeholder="Any health conditions, medications, or special care requirements..."></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Pricing Section (for sales) -->
+                    <div class="form-section" id="pricingSection" style="display: none;">
+                        <h3><i class="fas fa-tag"></i> Pricing</h3>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="petPrice">Price ($) *</label>
+                                <input type="number" id="petPrice" name="petPrice" min="0" step="0.01">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="negotiable">Price Negotiable?</label>
+                                <select id="negotiable" name="negotiable">
+                                    <option value="No">No</option>
+                                    <option value="Yes">Yes</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Photos Section -->
+                    <div class="form-section">
+                        <h3><i class="fas fa-camera"></i> Photos</h3>
+                        <div class="photo-upload-area">
+                            <div class="upload-placeholder">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                                <p>Click to upload photos or drag and drop</p>
+                                <small>Upload up to 5 photos. First photo will be the main image.</small>
+                            </div>
+                            <input type="file" id="petPhotos" name="petPhotos" multiple accept="image/*" style="display: none;">
+                            <div class="photo-preview" id="photoPreview"></div>
+                        </div>
+                    </div>
+
+                    <!-- Contact Information Section -->
+                    <div class="form-section">
+                        <h3><i class="fas fa-user"></i> Contact Information</h3>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="contactName">Your Name *</label>
+                                <input type="text" id="contactName" name="contactName" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="contactEmail">Email *</label>
+                                <input type="email" id="contactEmail" name="contactEmail" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="contactPhone">Phone Number</label>
+                                <input type="tel" id="contactPhone" name="contactPhone">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="location">Location *</label>
+                                <input type="text" id="location" name="location" placeholder="City, State" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group full-width">
+                            <label for="additionalInfo">Additional Information</label>
+                            <textarea id="additionalInfo" name="additionalInfo" rows="3" 
+                                placeholder="Any additional information potential adopters/buyers should know..."></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Terms and Submit -->
+                    <div class="form-section">
+                        <div class="terms-section">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="agreeTerms" name="agreeTerms" required>
+                                <span class="checkmark"></span>
+                                I agree to the <a href="#" target="_blank">Terms of Service</a> and <a href="#" target="_blank">Privacy Policy</a>
+                            </label>
+                            
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="agreeContact" name="agreeContact" required>
+                                <span class="checkmark"></span>
+                                I agree to be contacted by potential adopters/buyers through PetConnect
+                            </label>
+                        </div>
+                        
+                        <div class="submit-section">
+                            <button type="submit" class="btn-primary submit-btn">
+                                <i class="fas fa-paper-plane"></i>
+                                Submit Listing
+                            </button>
+                            <p class="submit-note">Your listing will be reviewed and published within 24 hours.</p>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <petconnect-footer></petconnect-footer>
+
+    <script src="auth.js"></script>
+    <script src="sell-rehome.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
